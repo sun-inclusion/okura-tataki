@@ -14,6 +14,8 @@ type HoleState = {
   charType: CharType;
   burstKey: number;
   burstVeggie: VeggieKey | 'warn';
+  popupText: string;
+  popupType: 'normal' | 'king' | 'fever' | 'bad';
 };
 
 type StageConfig = {
@@ -31,6 +33,9 @@ type StageConfig = {
   farmLabel: string;
   farmIcons: string[];
   farmBgClass: string;
+  growthTitle: string;
+  growthDesc: string;
+  growthCrops: string[];
 };
 
 type ChapterConfig = {
@@ -46,6 +51,9 @@ type ChapterConfig = {
   storyClear: string;
   seedReward: string;
   themeColor: string;
+  skyGradient: string;
+  groundClass: string;
+  blessingIcon: string;
   stages: StageConfig[];
 };
 
@@ -63,12 +71,105 @@ const CHAPTERS: ChapterConfig[] = [
     storyClear: '里山に立派なオクラが実った！『星の種』を手に入れたで！',
     seedReward: '⭐ 星の種',
     themeColor: 'green',
+    skyGradient: 'from-sky-300 via-sky-100 to-lime-100',
+    groundClass: 'bg-amber-800 border-amber-950',
+    blessingIcon: '☀️',
     stages: [
-      { stage: 1, title: '1-1：荒れ地の開墾', targetScore: 120, timeLimit: 20, instantClear: true, popIntervalMin: 500, popIntervalMax: 820, stayMin: 750, stayMax: 1150, obstacleRate: 0.10, kingRate: 0.08, farmLabel: '荒れ地（達成で即クリア！）', farmIcons: ['🪨', '🏜️', '🪨', '🏜️', '🪨'], farmBgClass: 'bg-stone-300 border-stone-500' },
-      { stage: 2, title: '1-2：ふかふかの黒土', targetScore: 200, timeLimit: 20, instantClear: true, popIntervalMin: 450, popIntervalMax: 750, stayMin: 700, stayMax: 1050, obstacleRate: 0.15, kingRate: 0.10, farmLabel: '黒土完成（達成で即クリア！）', farmIcons: ['🟫', '🟫', '🟫', '🟫', '🟫'], farmBgClass: 'bg-amber-900/20 border-amber-800' },
-      { stage: 3, title: '1-3：小さな新芽', targetScore: 280, timeLimit: 20, instantClear: true, popIntervalMin: 400, popIntervalMax: 680, stayMin: 650, stayMax: 950, obstacleRate: 0.18, kingRate: 0.12, farmLabel: '新芽発芽（達成で即クリア！）', farmIcons: ['🌱', '🟫', '🌱', '🟫', '🌱'], farmBgClass: 'bg-lime-100 border-lime-600' },
-      { stage: 4, title: '1-4：元気なふたば', targetScore: 380, timeLimit: 22, instantClear: false, popIntervalMin: 360, popIntervalMax: 600, stayMin: 580, stayMax: 880, obstacleRate: 0.22, kingRate: 0.15, farmLabel: 'ふたば成長（0秒までキープ！）', farmIcons: ['🌿', '🌱', '🌿', '🌱', '🌿'], farmBgClass: 'bg-green-100 border-green-600' },
-      { stage: 5, title: '1-5：里山の大収穫祭', targetScore: 500, timeLimit: 25, instantClear: false, popIntervalMin: 330, popIntervalMax: 550, stayMin: 530, stayMax: 820, obstacleRate: 0.25, kingRate: 0.22, farmLabel: 'オクラ満開（0秒までキープ！）', farmIcons: ['🌼', '🌿', '🌼', '🌿', '🌼'], farmBgClass: 'bg-yellow-100 border-yellow-500' },
+      {
+        stage: 1,
+        title: '1-1：荒れ地の開墾',
+        targetScore: 120,
+        timeLimit: 20,
+        instantClear: true,
+        popIntervalMin: 500,
+        popIntervalMax: 820,
+        stayMin: 750,
+        stayMax: 1150,
+        obstacleRate: 0.10,
+        kingRate: 0.08,
+        farmLabel: '荒れ地（達成で即クリア！）',
+        farmIcons: ['🪨', '🏜️', '🪨', '🏜️', '🪨'],
+        farmBgClass: 'bg-stone-300 border-stone-500',
+        growthTitle: '荒れ地の岩が砕け、耕された大地が顔を出した！',
+        growthDesc: 'カチカチだった里山の土が、ふかふかに生まれ変わったで！',
+        growthCrops: ['🟫', '🌱', '🟫', '🌱', '🟫'],
+      },
+      {
+        stage: 2,
+        title: '1-2：ふかふかの黒土',
+        targetScore: 200,
+        timeLimit: 20,
+        instantClear: true,
+        popIntervalMin: 450,
+        popIntervalMax: 750,
+        stayMin: 700,
+        stayMax: 1050,
+        obstacleRate: 0.15,
+        kingRate: 0.10,
+        farmLabel: '黒土完成（達成で即クリア！）',
+        farmIcons: ['🟫', '🟫', '🟫', '🟫', '🟫'],
+        farmBgClass: 'bg-amber-900/20 border-amber-800',
+        growthTitle: '栄養たっぷりの黒土から小さな芽が顔を出した！',
+        growthDesc: 'お日様の光を浴びて、大地が元気を取り戻しとる！',
+        growthCrops: ['🌱', '🌱', '🌿', '🌱', '🌱'],
+      },
+      {
+        stage: 3,
+        title: '1-3：小さな新芽',
+        targetScore: 280,
+        timeLimit: 20,
+        instantClear: true,
+        popIntervalMin: 400,
+        popIntervalMax: 680,
+        stayMin: 650,
+        stayMax: 950,
+        obstacleRate: 0.18,
+        kingRate: 0.12,
+        farmLabel: '新芽発芽（達成で即クリア！）',
+        farmIcons: ['🌱', '🟫', '🌱', '🟫', '🌱'],
+        farmBgClass: 'bg-lime-100 border-lime-600',
+        growthTitle: '新芽がグングン伸びて元気なふたばに成長！',
+        growthDesc: '里山一面に爽やかな緑のじゅうたんが広がったで！',
+        growthCrops: ['🌿', '🌱', '🌿', '🌱', '🌿'],
+      },
+      {
+        stage: 4,
+        title: '1-4：元気なふたば',
+        targetScore: 380,
+        timeLimit: 22,
+        instantClear: false,
+        popIntervalMin: 360,
+        popIntervalMax: 600,
+        stayMin: 580,
+        stayMax: 880,
+        obstacleRate: 0.22,
+        kingRate: 0.15,
+        farmLabel: 'ふたば成長（0秒までキープ！）',
+        farmIcons: ['🌿', '🌱', '🌿', '🌱', '🌿'],
+        farmBgClass: 'bg-green-100 border-green-600',
+        growthTitle: '黄色いオクラの花がパッと咲き誇った！',
+        growthDesc: 'いよいよ大収穫祭まであと一歩や！',
+        growthCrops: ['🌼', '🌿', '🌼', '🌿', '🌼'],
+      },
+      {
+        stage: 5,
+        title: '1-5：里山の大収穫祭',
+        targetScore: 500,
+        timeLimit: 25,
+        instantClear: false,
+        popIntervalMin: 330,
+        popIntervalMax: 550,
+        stayMin: 530,
+        stayMax: 820,
+        obstacleRate: 0.25,
+        kingRate: 0.22,
+        farmLabel: 'オクラ満開（0秒までキープ！）',
+        farmIcons: ['🌼', '🌿', '🌼', '🌿', '🌼'],
+        farmBgClass: 'bg-yellow-100 border-yellow-500',
+        growthTitle: '里山に星型の髭オクラが大豊作！',
+        growthDesc: '大地から『星の種』が輝きながら舞い上がったで！',
+        growthCrops: ['⭐', '🌿', '👑', '🌿', '⭐'],
+      },
     ],
   },
   {
@@ -84,12 +185,105 @@ const CHAPTERS: ChapterConfig[] = [
     storyClear: 'トマト畑が真っ赤に染まった！『太陽の種』を手に入れたで！',
     seedReward: '☀️ 太陽の種',
     themeColor: 'red',
+    skyGradient: 'from-sky-300 via-rose-50 to-red-100',
+    groundClass: 'bg-amber-900 border-amber-950',
+    blessingIcon: '💧',
     stages: [
-      { stage: 1, title: '2-1：乾いた畝づくり', targetScore: 180, timeLimit: 20, instantClear: true, popIntervalMin: 450, popIntervalMax: 750, stayMin: 680, stayMax: 1020, obstacleRate: 0.16, kingRate: 0.08, farmLabel: '畝づくり（達成で即クリア！）', farmIcons: ['🟫', '🪨', '🟫', '🪨', '🟫'], farmBgClass: 'bg-orange-100 border-orange-400' },
-      { stage: 2, title: '2-2：朝露の水やり', targetScore: 280, timeLimit: 20, instantClear: true, popIntervalMin: 400, popIntervalMax: 680, stayMin: 620, stayMax: 950, obstacleRate: 0.20, kingRate: 0.10, farmLabel: '朝露キラリ（達成で即クリア！）', farmIcons: ['💧', '🌱', '💧', '🌱', '💧'], farmBgClass: 'bg-sky-100 border-sky-500' },
-      { stage: 3, title: '2-3：支柱立て', targetScore: 380, timeLimit: 20, instantClear: true, popIntervalMin: 360, popIntervalMax: 620, stayMin: 580, stayMax: 880, obstacleRate: 0.22, kingRate: 0.14, farmLabel: 'グングン成長（達成で即クリア！）', farmIcons: ['🌿', '💧', '🌿', '💧', '🌿'], farmBgClass: 'bg-emerald-100 border-emerald-500' },
-      { stage: 4, title: '2-4：青い実の季節', targetScore: 520, timeLimit: 22, instantClear: false, popIntervalMin: 330, popIntervalMax: 550, stayMin: 520, stayMax: 820, obstacleRate: 0.26, kingRate: 0.18, farmLabel: '色づき始め（0秒までキープ！）', farmIcons: ['🍏', '🌿', '🍏', '🌿', '🍏'], farmBgClass: 'bg-rose-100 border-rose-400' },
-      { stage: 5, title: '2-5：完熟トマト祭り', targetScore: 680, timeLimit: 25, instantClear: false, popIntervalMin: 290, popIntervalMax: 500, stayMin: 480, stayMax: 760, obstacleRate: 0.28, kingRate: 0.25, farmLabel: '完熟トマト鈴なり（0秒までキープ！）', farmIcons: ['🍅', '🌿', '🍅', '🌿', '🍅'], farmBgClass: 'bg-red-100 border-red-500' },
+      {
+        stage: 1,
+        title: '2-1：乾いた畝づくり',
+        targetScore: 180,
+        timeLimit: 20,
+        instantClear: true,
+        popIntervalMin: 450,
+        popIntervalMax: 750,
+        stayMin: 680,
+        stayMax: 1020,
+        obstacleRate: 0.16,
+        kingRate: 0.08,
+        farmLabel: '畝づくり（達成で即クリア！）',
+        farmIcons: ['🟫', '🪨', '🟫', '🪨', '🟫'],
+        farmBgClass: 'bg-orange-100 border-orange-400',
+        growthTitle: '綺麗な畝（うね）が整い、朝露が降り注いだ！',
+        growthDesc: 'トマトが育つ準備はバッチリやで！',
+        growthCrops: ['💧', '🌱', '💧', '🌱', '💧'],
+      },
+      {
+        stage: 2,
+        title: '2-2：朝露の水やり',
+        targetScore: 280,
+        timeLimit: 20,
+        instantClear: true,
+        popIntervalMin: 400,
+        popIntervalMax: 680,
+        stayMin: 620,
+        stayMax: 950,
+        obstacleRate: 0.20,
+        kingRate: 0.10,
+        farmLabel: '朝露キラリ（達成で即クリア！）',
+        farmIcons: ['💧', '🌱', '💧', '🌱', '💧'],
+        farmBgClass: 'bg-sky-100 border-sky-500',
+        growthTitle: '朝露をたっぷり吸って茎がグングン伸びた！',
+        growthDesc: '青々とした葉っぱが太陽に向かって広がっとる！',
+        growthCrops: ['🌿', '💧', '🌿', '💧', '🌿'],
+      },
+      {
+        stage: 3,
+        title: '2-3：支柱立て',
+        targetScore: 380,
+        timeLimit: 20,
+        instantClear: true,
+        popIntervalMin: 360,
+        popIntervalMax: 620,
+        stayMin: 580,
+        stayMax: 880,
+        obstacleRate: 0.22,
+        kingRate: 0.14,
+        farmLabel: 'グングン成長（達成で即クリア！）',
+        farmIcons: ['🌿', '💧', '🌿', '💧', '🌿'],
+        farmBgClass: 'bg-emerald-100 border-emerald-500',
+        growthTitle: '可愛い青いトマトの実がポコポコ顔を出した！',
+        growthDesc: 'もうすぐ真っ赤に色づくで〜！',
+        growthCrops: ['🍏', '🌿', '🍏', '🌿', '🍏'],
+      },
+      {
+        stage: 4,
+        title: '2-4：青い実の季節',
+        targetScore: 520,
+        timeLimit: 22,
+        instantClear: false,
+        popIntervalMin: 330,
+        popIntervalMax: 550,
+        stayMin: 520,
+        stayMax: 820,
+        obstacleRate: 0.26,
+        kingRate: 0.18,
+        farmLabel: '色づき始め（0秒までキープ！）',
+        farmIcons: ['🍏', '🌿', '🍏', '🌿', '🍏'],
+        farmBgClass: 'bg-rose-100 border-rose-400',
+        growthTitle: '太陽を浴びてトマトが一気に真っ赤に色づいた！',
+        growthDesc: '畑全体が宝石みたいにキラキラしとる！',
+        growthCrops: ['🍅', '🌿', '🍅', '🌿', '🍅'],
+      },
+      {
+        stage: 5,
+        title: '2-5：完熟トマト祭り',
+        targetScore: 680,
+        timeLimit: 25,
+        instantClear: false,
+        popIntervalMin: 290,
+        popIntervalMax: 500,
+        stayMin: 480,
+        stayMax: 760,
+        obstacleRate: 0.28,
+        kingRate: 0.25,
+        farmLabel: '完熟トマト鈴なり（0秒までキープ！）',
+        farmIcons: ['🍅', '🌿', '🍅', '🌿', '🍅'],
+        farmBgClass: 'bg-red-100 border-red-500',
+        growthTitle: '完熟トマトが鈴なり大爆発！',
+        growthDesc: '真っ赤な大地の奥から『太陽の種』が現れた！',
+        growthCrops: ['🍅', '☀️', '👑', '☀️', '🍅'],
+      },
     ],
   },
   {
@@ -105,12 +299,105 @@ const CHAPTERS: ChapterConfig[] = [
     storyClear: '荒野に灼熱の生命力が宿った！『炎の種』を手に入れたで！',
     seedReward: '🔥 炎の種',
     themeColor: 'orange',
+    skyGradient: 'from-orange-300 via-amber-100 to-red-100',
+    groundClass: 'bg-red-900 border-red-950',
+    blessingIcon: '🔥',
     stages: [
-      { stage: 1, title: '3-1：赤土の開拓', targetScore: 220, timeLimit: 20, instantClear: true, popIntervalMin: 420, popIntervalMax: 700, stayMin: 640, stayMax: 960, obstacleRate: 0.18, kingRate: 0.10, farmLabel: '赤土の荒野（達成で即クリア！）', farmIcons: ['🏜️', '🔥', '🏜️', '🔥', '🏜️'], farmBgClass: 'bg-amber-200 border-amber-600' },
-      { stage: 2, title: '3-2：太陽の恵み', targetScore: 340, timeLimit: 20, instantClear: true, popIntervalMin: 380, popIntervalMax: 640, stayMin: 580, stayMax: 900, obstacleRate: 0.22, kingRate: 0.12, farmLabel: '熱風の芽吹き（達成で即クリア！）', farmIcons: ['🌱', '🔥', '🌱', '🔥', '🌱'], farmBgClass: 'bg-orange-200 border-orange-600' },
-      { stage: 3, title: '3-3：スパイシー開花', targetScore: 460, timeLimit: 20, instantClear: true, popIntervalMin: 340, popIntervalMax: 580, stayMin: 540, stayMax: 840, obstacleRate: 0.24, kingRate: 0.15, farmLabel: '情熱の開花（達成で即クリア！）', farmIcons: ['🌺', '🌿', '🌺', '🌿', '🌺'], farmBgClass: 'bg-red-200 border-red-600' },
-      { stage: 4, title: '3-4：灼熱の嵐', targetScore: 620, timeLimit: 22, instantClear: false, popIntervalMin: 300, popIntervalMax: 520, stayMin: 490, stayMax: 780, obstacleRate: 0.28, kingRate: 0.20, farmLabel: '灼熱サバイバル（0秒までキープ！）', farmIcons: ['🌶️', '🔥', '🌶️', '🔥', '🌶️'], farmBgClass: 'bg-orange-300 border-red-700' },
-      { stage: 5, title: '3-5：激辛カーニバル', targetScore: 800, timeLimit: 25, instantClear: false, popIntervalMin: 270, popIntervalMax: 470, stayMin: 450, stayMax: 720, obstacleRate: 0.30, kingRate: 0.25, farmLabel: '炎の収穫祭（0秒までキープ！）', farmIcons: ['🔥', '🌶️', '👑', '🌶️', '🔥'], farmBgClass: 'bg-red-300 border-red-800' },
+      {
+        stage: 1,
+        title: '3-1：赤土の開拓',
+        targetScore: 220,
+        timeLimit: 20,
+        instantClear: true,
+        popIntervalMin: 420,
+        popIntervalMax: 700,
+        stayMin: 640,
+        stayMax: 960,
+        obstacleRate: 0.18,
+        kingRate: 0.10,
+        farmLabel: '赤土の荒野（達成で即クリア！）',
+        farmIcons: ['🏜️', '🔥', '🏜️', '🔥', '🏜️'],
+        farmBgClass: 'bg-amber-200 border-amber-600',
+        growthTitle: '乾いた赤土に情熱の火種が灯った！',
+        growthDesc: '荒野の眠れる大地が目を覚まし始めたで！',
+        growthCrops: ['🌱', '🔥', '🌱', '🔥', '🌱'],
+      },
+      {
+        stage: 2,
+        title: '3-2：太陽の恵み',
+        targetScore: 340,
+        timeLimit: 20,
+        instantClear: true,
+        popIntervalMin: 380,
+        popIntervalMax: 640,
+        stayMin: 580,
+        stayMax: 900,
+        obstacleRate: 0.22,
+        kingRate: 0.12,
+        farmLabel: '熱風の芽吹き（達成で即クリア！）',
+        farmIcons: ['🌱', '🔥', '🌱', '🔥', '🌱'],
+        farmBgClass: 'bg-orange-200 border-orange-600',
+        growthTitle: '熱風を受けて情熱のハイビスカスが開花！',
+        growthDesc: '荒野が一気に華やかになってきたやん！',
+        growthCrops: ['🌺', '🌿', '🌺', '🌿', '🌺'],
+      },
+      {
+        stage: 3,
+        title: '3-3：スパイシー開花',
+        targetScore: 460,
+        timeLimit: 20,
+        instantClear: true,
+        popIntervalMin: 340,
+        popIntervalMax: 580,
+        stayMin: 540,
+        stayMax: 840,
+        obstacleRate: 0.24,
+        kingRate: 0.15,
+        farmLabel: '情熱の開花（達成で即クリア！）',
+        farmIcons: ['🌺', '🌿', '🌺', '🌿', '🌺'],
+        farmBgClass: 'bg-red-200 border-red-600',
+        growthTitle: '真っ赤な唐辛子がニョキニョキ実り始めた！',
+        growthDesc: 'ピリッと刺激的な香りが荒野に満ちていく！',
+        growthCrops: ['🌶️', '🔥', '🌶️', '🔥', '🌶️'],
+      },
+      {
+        stage: 4,
+        title: '3-4：灼熱の嵐',
+        targetScore: 620,
+        timeLimit: 22,
+        instantClear: false,
+        popIntervalMin: 300,
+        popIntervalMax: 520,
+        stayMin: 490,
+        stayMax: 780,
+        obstacleRate: 0.28,
+        kingRate: 0.20,
+        farmLabel: '灼熱サバイバル（0秒までキープ！）',
+        farmIcons: ['🌶️', '🔥', '🌶️', '🔥', '🌶️'],
+        farmBgClass: 'bg-orange-300 border-red-700',
+        growthTitle: '灼熱の嵐を乗り越え、荒野が燃える楽園に！',
+        growthDesc: '次はいよいよ激辛カーニバルや！',
+        growthCrops: ['🔥', '🌶️', '🌺', '🌶️', '🔥'],
+      },
+      {
+        stage: 5,
+        title: '3-5：激辛カーニバル',
+        targetScore: 800,
+        timeLimit: 25,
+        instantClear: false,
+        popIntervalMin: 270,
+        popIntervalMax: 470,
+        stayMin: 450,
+        stayMax: 720,
+        obstacleRate: 0.30,
+        kingRate: 0.25,
+        farmLabel: '炎の収穫祭（0秒までキープ！）',
+        farmIcons: ['🔥', '🌶️', '👑', '🌶️', '🔥'],
+        farmBgClass: 'bg-red-300 border-red-800',
+        growthTitle: '荒野の唐辛子が燃え上がる大収穫！',
+        growthDesc: '灼熱の炎の中から『炎の種』を手に入れたで！',
+        growthCrops: ['🌶️', '🔥', '👑', '🔥', '🌶️'],
+      },
     ],
   },
   {
@@ -126,12 +413,105 @@ const CHAPTERS: ChapterConfig[] = [
     storyClear: '南国に甘い実りが戻った！『大地の種』を手に入れたで！',
     seedReward: '🍉 大地の種',
     themeColor: 'emerald',
+    skyGradient: 'from-cyan-300 via-sky-100 to-emerald-100',
+    groundClass: 'bg-amber-300 border-amber-500',
+    blessingIcon: '🌈',
     stages: [
-      { stage: 1, title: '4-1：砂浜の農園', targetScore: 260, timeLimit: 20, instantClear: true, popIntervalMin: 390, popIntervalMax: 660, stayMin: 600, stayMax: 920, obstacleRate: 0.20, kingRate: 0.10, farmLabel: '白い砂浜（達成で即クリア！）', farmIcons: ['🏖️', '🌴', '🏖️', '🌴', '🏖️'], farmBgClass: 'bg-cyan-100 border-cyan-500' },
-      { stage: 2, title: '4-2：スコールと虹', targetScore: 400, timeLimit: 20, instantClear: true, popIntervalMin: 350, popIntervalMax: 600, stayMin: 550, stayMax: 850, obstacleRate: 0.23, kingRate: 0.14, farmLabel: '南国のスコール（達成で即クリア！）', farmIcons: ['🌈', '🌱', '🌈', '🌱', '🌈'], farmBgClass: 'bg-teal-100 border-teal-500' },
-      { stage: 3, title: '4-3：ツルが伸びる！', targetScore: 540, timeLimit: 20, instantClear: true, popIntervalMin: 310, popIntervalMax: 540, stayMin: 500, stayMax: 790, obstacleRate: 0.25, kingRate: 0.18, farmLabel: 'ツル拡大中（達成で即クリア！）', farmIcons: ['🌿', '🌴', '🌿', '🌴', '🌿'], farmBgClass: 'bg-emerald-200 border-emerald-600' },
-      { stage: 4, title: '4-4：大玉ゴロゴロ', targetScore: 720, timeLimit: 22, instantClear: false, popIntervalMin: 280, popIntervalMax: 490, stayMin: 460, stayMax: 730, obstacleRate: 0.28, kingRate: 0.22, farmLabel: '大玉ラッシュ（0秒までキープ！）', farmIcons: ['🍉', '🌿', '🍉', '🌿', '🍉'], farmBgClass: 'bg-green-200 border-emerald-700' },
-      { stage: 5, title: '4-5：スイカ大王の試練', targetScore: 920, timeLimit: 25, instantClear: false, popIntervalMin: 250, popIntervalMax: 440, stayMin: 420, stayMax: 680, obstacleRate: 0.32, kingRate: 0.28, farmLabel: '楽園の大収穫（0秒までキープ！）', farmIcons: ['👑', '🍉', '🌴', '🍉', '👑'], farmBgClass: 'bg-emerald-300 border-green-800' },
+      {
+        stage: 1,
+        title: '4-1：砂浜の農園',
+        targetScore: 260,
+        timeLimit: 20,
+        instantClear: true,
+        popIntervalMin: 390,
+        popIntervalMax: 660,
+        stayMin: 600,
+        stayMax: 920,
+        obstacleRate: 0.20,
+        kingRate: 0.10,
+        farmLabel: '白い砂浜（達成で即クリア！）',
+        farmIcons: ['🏖️', '🌴', '🏖️', '🌴', '🏖️'],
+        farmBgClass: 'bg-cyan-100 border-cyan-500',
+        growthTitle: '南国のスコールが降り、空に大きな虹がかかった！',
+        growthDesc: '砂浜から元気な芽が顔を出したで！',
+        growthCrops: ['🌈', '🌱', '🌴', '🌱', '🌈'],
+      },
+      {
+        stage: 2,
+        title: '4-2：スコールと虹',
+        targetScore: 400,
+        timeLimit: 20,
+        instantClear: true,
+        popIntervalMin: 350,
+        popIntervalMax: 600,
+        stayMin: 550,
+        stayMax: 850,
+        obstacleRate: 0.23,
+        kingRate: 0.14,
+        farmLabel: '南国のスコール（達成で即クリア！）',
+        farmIcons: ['🌈', '🌱', '🌈', '🌱', '🌈'],
+        farmBgClass: 'bg-teal-100 border-teal-500',
+        growthTitle: 'スイカのツルが砂浜いっぱいに広がった！',
+        growthDesc: '緑の楽園がどんどん広がっていく！',
+        growthCrops: ['🌿', '🌴', '🌿', '🌴', '🌿'],
+      },
+      {
+        stage: 3,
+        title: '4-3：ツルが伸びる！',
+        targetScore: 540,
+        timeLimit: 20,
+        instantClear: true,
+        popIntervalMin: 310,
+        popIntervalMax: 540,
+        stayMin: 500,
+        stayMax: 790,
+        obstacleRate: 0.25,
+        kingRate: 0.18,
+        farmLabel: 'ツル拡大中（達成で即クリア！）',
+        farmIcons: ['🌿', '🌴', '🌿', '🌴', '🌿'],
+        farmBgClass: 'bg-emerald-200 border-emerald-600',
+        growthTitle: '丸々と太った大玉スイカがゴロゴロ実った！',
+        growthDesc: '甘〜い香りが南国の風に吹かれとる！',
+        growthCrops: ['🍉', '🌿', '🍉', '🌿', '🍉'],
+      },
+      {
+        stage: 4,
+        title: '4-4：大玉ゴロゴロ',
+        targetScore: 720,
+        timeLimit: 22,
+        instantClear: false,
+        popIntervalMin: 280,
+        popIntervalMax: 490,
+        stayMin: 460,
+        stayMax: 730,
+        obstacleRate: 0.28,
+        kingRate: 0.22,
+        farmLabel: '大玉ラッシュ（0秒までキープ！）',
+        farmIcons: ['🍉', '🌿', '🍉', '🌿', '🍉'],
+        farmBgClass: 'bg-green-200 border-emerald-700',
+        growthTitle: '楽園のスイカが最高潮の輝きを放ち始めた！',
+        growthDesc: 'いよいよスイカ大王との最終決戦や！',
+        growthCrops: ['🌴', '🍉', '✨', '🍉', '🌴'],
+      },
+      {
+        stage: 5,
+        title: '4-5：スイカ大王の試練',
+        targetScore: 920,
+        timeLimit: 25,
+        instantClear: false,
+        popIntervalMin: 250,
+        popIntervalMax: 440,
+        stayMin: 420,
+        stayMax: 680,
+        obstacleRate: 0.32,
+        kingRate: 0.28,
+        farmLabel: '楽園の大収穫（0秒までキープ！）',
+        farmIcons: ['👑', '🍉', '🌴', '🍉', '👑'],
+        farmBgClass: 'bg-emerald-300 border-green-800',
+        growthTitle: '南国の楽園に大玉スイカの山ができた！',
+        growthDesc: '4つ目の宝『大地の種』を手に入れたで！',
+        growthCrops: ['🍉', '🌈', '👑', '🌈', '🍉'],
+      },
     ],
   },
   {
@@ -147,12 +527,105 @@ const CHAPTERS: ChapterConfig[] = [
     storyClear: 'すべての畑に黄金の収穫祭が蘇った！君こそが伝説の収穫王や！！',
     seedReward: '🌈 神秘の種',
     themeColor: 'yellow',
+    skyGradient: 'from-indigo-300 via-purple-100 to-amber-100',
+    groundClass: 'bg-amber-400 border-yellow-600',
+    blessingIcon: '✨',
     stages: [
-      { stage: 1, title: '5-1：雲の上の庭園', targetScore: 320, timeLimit: 20, instantClear: true, popIntervalMin: 360, popIntervalMax: 600, stayMin: 560, stayMax: 860, obstacleRate: 0.22, kingRate: 0.15, farmLabel: '雲上の庭園（達成で即クリア！）', farmIcons: ['☁️', '✨', '☁️', '✨', '☁️'], farmBgClass: 'bg-indigo-100 border-indigo-400' },
-      { stage: 2, title: '5-2：光の泉', targetScore: 480, timeLimit: 20, instantClear: true, popIntervalMin: 320, popIntervalMax: 540, stayMin: 510, stayMax: 800, obstacleRate: 0.25, kingRate: 0.18, farmLabel: '光の泉湧出（達成で即クリア！）', farmIcons: ['⛲', '🌱', '⛲', '🌱', '⛲'], farmBgClass: 'bg-sky-200 border-sky-600' },
-      { stage: 3, title: '5-3：虹の架け橋', targetScore: 650, timeLimit: 20, instantClear: true, popIntervalMin: 290, popIntervalMax: 490, stayMin: 470, stayMax: 740, obstacleRate: 0.27, kingRate: 0.22, farmLabel: '虹の架け橋（達成で即クリア！）', farmIcons: ['🌈', '🌿', '🌈', '🌿', '🌈'], farmBgClass: 'bg-purple-100 border-purple-500' },
-      { stage: 4, title: '5-4：四天王の総進撃', targetScore: 850, timeLimit: 22, instantClear: false, popIntervalMin: 260, popIntervalMax: 450, stayMin: 430, stayMax: 690, obstacleRate: 0.30, kingRate: 0.25, farmLabel: '全野菜総登場（0秒までキープ！）', farmIcons: ['⭐', '🍅', '🌶️', '🍉', '👑'], farmBgClass: 'bg-amber-200 border-amber-600' },
-      { stage: 5, title: '5-5：野菜の王様・最終決戦', targetScore: 1100, timeLimit: 25, instantClear: false, popIntervalMin: 230, popIntervalMax: 410, stayMin: 400, stayMax: 640, obstacleRate: 0.32, kingRate: 0.35, farmLabel: '黄金の収穫祭（0秒までキープ！）', farmIcons: ['👑', '🌈', '✨', '🌈', '👑'], farmBgClass: 'bg-gradient-to-r from-yellow-200 via-amber-200 to-yellow-200 border-yellow-500' },
+      {
+        stage: 1,
+        title: '5-1：雲の上の庭園',
+        targetScore: 320,
+        timeLimit: 20,
+        instantClear: true,
+        popIntervalMin: 360,
+        popIntervalMax: 600,
+        stayMin: 560,
+        stayMax: 860,
+        obstacleRate: 0.22,
+        kingRate: 0.15,
+        farmLabel: '雲上の庭園（達成で即クリア！）',
+        farmIcons: ['☁️', '✨', '☁️', '✨', '☁️'],
+        farmBgClass: 'bg-indigo-100 border-indigo-400',
+        growthTitle: '雲の上の庭園に光の泉が湧き出した！',
+        growthDesc: '天空の大地が黄金色に輝き始めたで！',
+        growthCrops: ['⛲', '🌱', '⛲', '🌱', '⛲'],
+      },
+      {
+        stage: 2,
+        title: '5-2：光の泉',
+        targetScore: 480,
+        timeLimit: 20,
+        instantClear: true,
+        popIntervalMin: 320,
+        popIntervalMax: 540,
+        stayMin: 510,
+        stayMax: 800,
+        obstacleRate: 0.25,
+        kingRate: 0.18,
+        farmLabel: '光の泉湧出（達成で即クリア！）',
+        farmIcons: ['⛲', '🌱', '⛲', '🌱', '⛲'],
+        farmBgClass: 'bg-sky-200 border-sky-600',
+        growthTitle: '天空に七色の虹の架け橋がかかった！',
+        growthDesc: '王宮の扉まであと少しや！',
+        growthCrops: ['🌈', '🌿', '🌈', '🌿', '🌈'],
+      },
+      {
+        stage: 3,
+        title: '5-3：虹の架け橋',
+        targetScore: 650,
+        timeLimit: 20,
+        instantClear: true,
+        popIntervalMin: 290,
+        popIntervalMax: 490,
+        stayMin: 470,
+        stayMax: 740,
+        obstacleRate: 0.27,
+        kingRate: 0.22,
+        farmLabel: '虹の架け橋（達成で即クリア！）',
+        farmIcons: ['🌈', '🌿', '🌈', '🌿', '🌈'],
+        farmBgClass: 'bg-purple-100 border-purple-500',
+        growthTitle: '世界中の野菜たちが天空の庭園に大集合！',
+        growthDesc: 'オクラ・トマト・唐辛子・スイカが勢揃いや！',
+        growthCrops: ['⭐', '🍅', '🌶️', '🍉', '👑'],
+      },
+      {
+        stage: 4,
+        title: '5-4：四天王の総進撃',
+        targetScore: 850,
+        timeLimit: 22,
+        instantClear: false,
+        popIntervalMin: 260,
+        popIntervalMax: 450,
+        stayMin: 430,
+        stayMax: 690,
+        obstacleRate: 0.30,
+        kingRate: 0.25,
+        farmLabel: '全野菜総登場（0秒までキープ！）',
+        farmIcons: ['⭐', '🍅', '🌶️', '🍉', '👑'],
+        farmBgClass: 'bg-amber-200 border-amber-600',
+        growthTitle: '4つの種が共鳴し、王宮が黄金の光に包まれた！',
+        growthDesc: 'さあ、いよいよ野菜の王様との最終決戦や！',
+        growthCrops: ['👑', '🌈', '✨', '🌈', '👑'],
+      },
+      {
+        stage: 5,
+        title: '5-5：野菜の王様・最終決戦',
+        targetScore: 1100,
+        timeLimit: 25,
+        instantClear: false,
+        popIntervalMin: 230,
+        popIntervalMax: 410,
+        stayMin: 400,
+        stayMax: 640,
+        obstacleRate: 0.32,
+        kingRate: 0.35,
+        farmLabel: '黄金の収穫祭（0秒までキープ！）',
+        farmIcons: ['👑', '🌈', '✨', '🌈', '👑'],
+        farmBgClass: 'bg-gradient-to-r from-yellow-200 via-amber-200 to-yellow-200 border-yellow-500',
+        growthTitle: '全宇宙の畑に黄金の収穫祭が蘇った！！',
+        growthDesc: '伝説の収穫王の誕生や！！',
+        growthCrops: ['⭐', '🍅', '👑', '🌶️', '🍉'],
+      },
     ],
   },
 ];
@@ -352,13 +825,37 @@ function CharacterIllustration({ charType, isHit }: { charType: CharType; isHit:
   }
 }
 
-// 弾け飛びエフェクト
-function BurstEffect({ burstVeggie }: { burstVeggie: VeggieKey | 'warn' }) {
+// 弾け飛び＆スコアポップアップエフェクト
+function BurstEffect({
+  burstVeggie,
+  popupText,
+  popupType,
+}: {
+  burstVeggie: VeggieKey | 'warn';
+  popupText: string;
+  popupType: 'normal' | 'king' | 'fever' | 'bad';
+}) {
+  const popupColorClass =
+    popupType === 'bad'
+      ? 'text-red-600 bg-white/95 border-red-400'
+      : popupType === 'fever'
+      ? 'text-orange-600 bg-yellow-200 border-orange-500 scale-110'
+      : popupType === 'king'
+      ? 'text-amber-700 bg-yellow-100 border-amber-500'
+      : 'text-green-800 bg-white/95 border-green-500';
+
   if (burstVeggie === 'warn') {
     return (
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl animate-pop-slice">
-        💥
-      </div>
+      <>
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl animate-pop-slice">
+          💥
+        </div>
+        <div
+          className={`animate-score-float absolute left-1/2 top-2 px-2 py-0.5 rounded-full border-2 text-xs font-black whitespace-nowrap shadow-md ${popupColorClass}`}
+        >
+          {popupText}
+        </div>
+      </>
     );
   }
 
@@ -371,6 +868,11 @@ function BurstEffect({ burstVeggie }: { burstVeggie: VeggieKey | 'warn' }) {
         {burstVeggie === 'chili' && <span className="text-3xl">🔥</span>}
         {burstVeggie === 'watermelon' && <span className="text-3xl">🍉</span>}
         {burstVeggie === 'king' && <span className="text-3xl">🌈</span>}
+      </div>
+      <div
+        className={`animate-score-float absolute left-1/2 top-1 px-2 py-0.5 rounded-full border-2 text-xs font-black whitespace-nowrap shadow-md z-40 ${popupColorClass}`}
+      >
+        {popupText}
       </div>
       {BURST_VECTORS.map((vec, i) => {
         let particleClass = 'rounded-full bg-amber-50 border-2 border-green-600';
@@ -393,6 +895,104 @@ function BurstEffect({ burstVeggie }: { burstVeggie: VeggieKey | 'warn' }) {
         );
       })}
     </>
+  );
+}
+
+// 🌟 新搭載：ステージ＆章クリア時の「画面全面・畑の成長アニメーション」オーバーレイ
+function FullscreenFarmGrowthOverlay({
+  chapter,
+  stage,
+  isChapterClear,
+  totalScore,
+  maxCombo,
+  onNext,
+}: {
+  chapter: ChapterConfig;
+  stage: StageConfig;
+  isChapterClear: boolean;
+  totalScore: number;
+  maxCombo: number;
+  onNext: () => void;
+}) {
+  return (
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-between p-5 bg-black/65 backdrop-blur-xs animate-fade-in">
+      <div
+        className={`relative w-full max-w-md my-auto rounded-3xl overflow-hidden border-4 border-yellow-400 shadow-2xl bg-gradient-to-b ${chapter.skyGradient}`}
+      >
+        {/* 空から降り注ぐ恵みパーティクル */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          {[10, 26, 44, 62, 78, 90].map((leftPct, i) => (
+            <span
+              key={i}
+              style={{
+                left: `${leftPct}%`,
+                animationDelay: `${i * 0.28}s`,
+                animationDuration: '2.2s',
+              }}
+              className="animate-blessing-rain absolute -top-6 text-2xl opacity-90"
+            >
+              {chapter.blessingIcon}
+            </span>
+          ))}
+        </div>
+
+        {/* 上部バッジ */}
+        <div className="relative z-10 pt-5 px-4 text-center">
+          <span className="inline-block px-3.5 py-1 rounded-full bg-white/90 text-xs font-black text-orange-600 shadow-sm animate-bounce">
+            {isChapterClear ? `🎊 ${chapter.name} 完全制覇！` : `🎉 ${stage.title} クリア！`}
+          </span>
+          <h2 className="mt-2 text-xl font-black text-gray-900 drop-shadow-xs">
+            {isChapterClear ? `${chapter.seedReward} を獲得した！` : '畑がグングン成長したで！'}
+          </h2>
+        </div>
+
+        {/* 中央パノラマ：大地から作物がニョキニョキ育つステージ */}
+        <div className="relative z-10 mt-4 pt-8 pb-0 px-3">
+          {/* 空の太陽・虹シンボル */}
+          <div className="flex justify-center mb-3">
+            <span className="text-5xl animate-pulse drop-shadow-md">{chapter.blessingIcon}</span>
+          </div>
+
+          {/* 地面からニョキニョキ生える5本の作物 */}
+          <div className="flex items-end justify-around px-2 pb-1">
+            {stage.growthCrops.map((crop, idx) => (
+              <div
+                key={idx}
+                style={{ animationDelay: `${0.15 + idx * 0.14}s` }}
+                className="animate-crop-grow flex flex-col items-center origin-bottom"
+              >
+                <span className="text-4xl sm:text-5xl drop-shadow-md">{crop}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* 大地の地層 */}
+          <div className={`w-full h-7 border-t-4 ${chapter.groundClass} shadow-inner`} />
+        </div>
+
+        {/* ストーリー＆スコア解説エリア */}
+        <div className="relative z-10 bg-white/95 p-5 text-center space-y-3">
+          <p className="text-sm font-black text-green-800 leading-snug">{stage.growthTitle}</p>
+          <p className="text-xs font-bold text-gray-600 leading-relaxed">
+            {isChapterClear ? chapter.storyClear : stage.growthDesc}
+          </p>
+
+          <div className="flex justify-center gap-4 py-1.5 px-3 bg-amber-50 rounded-xl border border-amber-200 text-xs font-black text-gray-700">
+            <span>累計：{totalScore}点</span>
+            <span>|</span>
+            <span>最大：{maxCombo}連鎖</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={onNext}
+            className="w-full py-3.5 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 active:scale-98 text-white font-black text-lg rounded-2xl shadow-lg transition-all"
+          >
+            {isChapterClear ? '次の章へ進む！ ➔' : '次のステージへ進む！ ➔'}
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -502,6 +1102,8 @@ const createInitialHoles = (): HoleState[] =>
     charType: 'okura',
     burstKey: 0,
     burstVeggie: 'okura',
+    popupText: '',
+    popupType: 'normal',
   }));
 
 const OBSTACLES: ObstacleKey[] = ['caterpillar', 'ladybug', 'cactus', 'crab', 'fairy'];
@@ -529,6 +1131,7 @@ export default function OkuraTatakiPage() {
   const [isShaking, setIsShaking] = useState<boolean>(false);
   const [isStunned, setIsStunned] = useState<boolean>(false);
   const [warnMessage, setWarnMessage] = useState<string | null>(null);
+  const [showFeverCutin, setShowFeverCutin] = useState<boolean>(false);
 
   // 合言葉URL（?key=sun777okura）の時だけtrueになる管理者フラグ
   const [isAdminMode, setIsAdminMode] = useState<boolean>(false);
@@ -548,7 +1151,7 @@ export default function OkuraTatakiPage() {
   const currentChapter = CHAPTERS[chapterIdx];
   const currentStage = currentChapter.stages[stageIdx];
 
-  // クライアント側でURLクエリを安全にチェック（Suspenseビルドエラー回避）
+  // クライアント側でURLクエリを安全にチェック
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -646,6 +1249,7 @@ export default function OkuraTatakiPage() {
     if (timerRef.current) clearInterval(timerRef.current);
     if (popTimerRef.current) clearTimeout(popTimerRef.current);
     setHoles((h) => h.map((hole) => ({ ...hole, isUp: false, isHit: false })));
+    setShowFeverCutin(false);
     playSound('clear');
 
     if (stageIdx + 1 < currentChapter.stages.length) {
@@ -680,6 +1284,7 @@ export default function OkuraTatakiPage() {
     setTimeLeft(cfg.timeLimit);
     setWarnMessage(null);
     setIsStunned(false);
+    setShowFeverCutin(false);
     const freshHoles = createInitialHoles();
     setHoles(freshHoles);
     holesRef.current = freshHoles;
@@ -697,6 +1302,7 @@ export default function OkuraTatakiPage() {
     setMaxCombo(0);
     setWarnMessage(null);
     setIsStunned(false);
+    setShowFeverCutin(false);
     const freshHoles = createInitialHoles();
     setHoles(freshHoles);
     holesRef.current = freshHoles;
@@ -805,25 +1411,29 @@ export default function OkuraTatakiPage() {
       const hitChar = targetHole.charType;
       const isObstacle = OBSTACLES.includes(hitChar as ObstacleKey);
 
-      setHoles((prev) =>
-        prev.map((hole) =>
-          hole.id === id
-            ? {
-                ...hole,
-                isHit: true,
-                burstKey: Date.now() + Math.random(),
-                burstVeggie: isObstacle ? 'warn' : (hitChar as VeggieKey),
-              }
-            : hole
-        )
-      );
-
       if (isObstacle) {
         setCombo(0);
         comboRef.current = 0;
         playSound('bad');
         setIsShaking(true);
         setTimeout(() => setIsShaking(false), 180);
+
+        const badLabel = hitChar === 'cactus' ? 'しびれた！' : '-30点!';
+
+        setHoles((prev) =>
+          prev.map((hole) =>
+            hole.id === id
+              ? {
+                  ...hole,
+                  isHit: true,
+                  burstKey: Date.now() + Math.random(),
+                  burstVeggie: 'warn',
+                  popupText: badLabel,
+                  popupType: 'bad',
+                }
+              : hole
+          )
+        );
 
         if (hitChar === 'cactus') {
           setIsStunned(true);
@@ -859,9 +1469,37 @@ export default function OkuraTatakiPage() {
         setCombo(nextCombo);
         setMaxCombo((m) => Math.max(m, nextCombo));
 
+        // 10コンボ達成の瞬間にFEVERカットインを発動
+        if (nextCombo === 10) {
+          setShowFeverCutin(true);
+          setTimeout(() => setShowFeverCutin(false), 1300);
+        }
+
         const isFever = nextCombo >= 10;
         const basePoint = hitChar === 'king' ? 35 : 15;
         const gained = (isFever ? basePoint * 2 : basePoint) + Math.min(nextCombo * 2, 30);
+
+        const popupLabel = isFever
+          ? `🔥+${gained}!!`
+          : hitChar === 'king'
+          ? `👑+${gained}!`
+          : `+${gained}!`;
+        const popupType = isFever ? 'fever' : hitChar === 'king' ? 'king' : 'normal';
+
+        setHoles((prev) =>
+          prev.map((hole) =>
+            hole.id === id
+              ? {
+                  ...hole,
+                  isHit: true,
+                  burstKey: Date.now() + Math.random(),
+                  burstVeggie: hitChar as VeggieKey,
+                  popupText: popupLabel,
+                  popupType,
+                }
+              : hole
+          )
+        );
 
         const nextStageScore = stageScoreRef.current + gained;
         stageScoreRef.current = nextStageScore;
@@ -921,6 +1559,12 @@ export default function OkuraTatakiPage() {
           75% { opacity: 1; }
           100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.3) rotate(240deg); opacity: 0; }
         }
+        @keyframes score-float-up {
+          0% { transform: translate(-50%, 6px) scale(0.6); opacity: 0; }
+          25% { transform: translate(-50%, -12px) scale(1.15); opacity: 1; }
+          80% { transform: translate(-50%, -26px) scale(1); opacity: 1; }
+          100% { transform: translate(-50%, -36px) scale(0.9); opacity: 0; }
+        }
         @keyframes shockwave-ring {
           0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.95; }
           100% { transform: translate(-50%, -50%) scale(2.3); opacity: 0; }
@@ -935,6 +1579,28 @@ export default function OkuraTatakiPage() {
           0% { transform: translate(-50%, -50%) scale(0.4) rotate(-25deg); opacity: 1; }
           45% { transform: translate(-50%, -85%) scale(1.35) rotate(15deg); opacity: 1; }
           100% { transform: translate(-50%, -120%) scale(0.95) rotate(35deg); opacity: 0; }
+        }
+        @keyframes fever-banner-pop {
+          0% { transform: scale(0.4) rotate(-4deg); opacity: 0; }
+          20% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+          80% { transform: scale(1) rotate(0deg); opacity: 1; }
+          100% { transform: scale(1.2); opacity: 0; }
+        }
+        @keyframes crop-sprout-grow {
+          0% { transform: scaleY(0) translateY(24px); opacity: 0; }
+          60% { transform: scaleY(1.22) translateY(-4px); opacity: 1; }
+          80% { transform: scaleY(0.94) translateY(0); opacity: 1; }
+          100% { transform: scaleY(1) translateY(0); opacity: 1; }
+        }
+        @keyframes blessing-rain-fall {
+          0% { transform: translateY(-10px) scale(0.8); opacity: 0; }
+          20% { opacity: 1; }
+          85% { opacity: 1; }
+          100% { transform: translateY(260px) scale(1.1); opacity: 0; }
+        }
+        @keyframes fade-in-quick {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
         }
         @keyframes seed-descend {
           0% { transform: translateY(-6px) scale(0.8); opacity: 0; }
@@ -967,9 +1633,14 @@ export default function OkuraTatakiPage() {
           100% { transform: translateY(230px) rotate(360deg); opacity: 0; }
         }
         .animate-seed-explode { animation: seed-pop-explode 0.46s cubic-bezier(0.12, 0.95, 0.25, 1) forwards; }
+        .animate-score-float { animation: score-float-up 0.55s ease-out forwards; }
         .animate-shockwave { animation: shockwave-ring 0.32s ease-out forwards; }
         .animate-board-shake { animation: board-shake 0.12s ease-in-out; }
         .animate-pop-slice { animation: pop-slice 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-fever-cutin { animation: fever-banner-pop 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-crop-grow { animation: crop-sprout-grow 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .animate-blessing-rain { animation: blessing-rain-fall linear infinite; }
+        .animate-fade-in { animation: fade-in-quick 0.25s ease-out forwards; }
         .animate-seed-descend { animation: seed-descend 2.8s ease-in-out infinite; }
         .animate-sprout-pop { animation: sprout-pop 2.8s ease-out infinite; }
         .animate-story-line-1 { animation: fade-slide-up 0.5s ease-out 0.1s both; }
@@ -980,11 +1651,40 @@ export default function OkuraTatakiPage() {
         .animate-confetti-fall { animation: confetti-fall linear infinite; }
       `}</style>
 
+      {/* 🌟 画面全面：畑の成長アニメーション（ステージクリア・章クリア時） */}
+      {(gameState === 'stage_clear' || gameState === 'chapter_clear') && (
+        <FullscreenFarmGrowthOverlay
+          chapter={currentChapter}
+          stage={currentStage}
+          isChapterClear={gameState === 'chapter_clear'}
+          totalScore={totalScore}
+          maxCombo={maxCombo}
+          onNext={() => {
+            if (gameState === 'stage_clear') {
+              startStage(chapterIdx, stageIdx + 1);
+            } else {
+              openChapterIntro(chapterIdx + 1, false);
+            }
+          }}
+        />
+      )}
+
       {/* メインゲームエリア */}
-      <div className="w-full flex flex-col items-center my-auto">
+      <div className="w-full flex flex-col items-center my-auto relative">
+        {/* 🔥 FEVER突入カットイン帯 */}
+        {showFeverCutin && (
+          <div className="pointer-events-none fixed inset-x-0 top-1/3 z-40 flex justify-center px-4">
+            <div className="animate-fever-cutin bg-gradient-to-r from-red-600 via-orange-500 to-yellow-500 text-white font-black text-xl px-6 py-3 rounded-2xl border-4 border-yellow-200 shadow-2xl">
+              🔥 FEVER TIME! スコア2倍！ 🔥
+            </div>
+          </div>
+        )}
+
         <div
           className={`max-w-md w-full rounded-3xl p-2.5 border-4 transition-all duration-500 shadow-2xl ${
-            isEndless ? 'bg-gradient-to-r from-yellow-200 via-amber-200 to-yellow-200 border-yellow-500' : currentStage.farmBgClass
+            isEndless
+              ? 'bg-gradient-to-r from-yellow-200 via-amber-200 to-yellow-200 border-yellow-500'
+              : currentStage.farmBgClass
           } ${isShaking ? 'animate-board-shake' : ''}`}
         >
           {/* 上部畑ステータス */}
@@ -1173,7 +1873,11 @@ export default function OkuraTatakiPage() {
 
                         {hole.burstKey > 0 && (
                           <div key={hole.burstKey} className="pointer-events-none absolute inset-0 z-30">
-                            <BurstEffect burstVeggie={hole.burstVeggie} />
+                            <BurstEffect
+                              burstVeggie={hole.burstVeggie}
+                              popupText={hole.popupText}
+                              popupType={hole.popupType}
+                            />
                           </div>
                         )}
                       </div>
@@ -1183,23 +1887,6 @@ export default function OkuraTatakiPage() {
 
                 {gameState !== 'playing' && (
                   <div className="space-y-2.5 text-center">
-                    {gameState === 'stage_clear' && (
-                      <div className="bg-green-100 border-2 border-green-400 rounded-xl p-3">
-                        <p className="text-base font-black text-green-800">🎉 {currentStage.title} クリア！</p>
-                        <p className="text-xs font-bold text-green-700 mt-1">畑が一段階育ったで！次のステージへ！</p>
-                      </div>
-                    )}
-
-                    {gameState === 'chapter_clear' && (
-                      <div className="bg-gradient-to-r from-amber-100 to-yellow-100 border-2 border-amber-400 rounded-xl p-3.5">
-                        <p className="text-base font-black text-amber-900">🎊 {currentChapter.name} 完全制覇！</p>
-                        <p className="animate-story-line-1 text-xs font-bold text-gray-800 mt-1">{currentChapter.storyClear}</p>
-                        <span className="animate-story-line-2 inline-block mt-1.5 px-3 py-0.5 bg-white rounded-full text-xs font-black text-orange-600 shadow-sm">
-                          獲得：{currentChapter.seedReward}
-                        </span>
-                      </div>
-                    )}
-
                     {gameState === 'all_clear' && (
                       <EpilogueAnimationStage
                         storyClear={currentChapter.storyClear}
@@ -1218,26 +1905,6 @@ export default function OkuraTatakiPage() {
                           累計スコア：{totalScore}点（最大{maxCombo}連鎖）
                         </p>
                       </div>
-                    )}
-
-                    {gameState === 'stage_clear' && (
-                      <button
-                        type="button"
-                        onClick={() => startStage(chapterIdx, stageIdx + 1)}
-                        className="w-full py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-black text-lg rounded-xl shadow-md"
-                      >
-                        次のステージへ進む！ ➔
-                      </button>
-                    )}
-
-                    {gameState === 'chapter_clear' && (
-                      <button
-                        type="button"
-                        onClick={() => openChapterIntro(chapterIdx + 1, false)}
-                        className="w-full py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-black text-lg rounded-xl shadow-md"
-                      >
-                        {CHAPTERS[chapterIdx + 1].name} へ進む！ ➔
-                      </button>
                     )}
 
                     {gameState === 'all_clear' && (
@@ -1291,7 +1958,7 @@ export default function OkuraTatakiPage() {
         </div>
       </div>
 
-      {/* 💰 誤タップ防止余白付き：下部広告バナー枠 ＆ シリーズ導線 */}
+      {/* 💰 誤タップ防止余白付き：下部広告バナー枠 ＆ ポータル導線 */}
       <footer className="max-w-md w-full mt-6 pt-3 border-t border-amber-200/80 space-y-2.5 text-center">
         {/* 広告バナー設置枠（ここに忍者AdMaxやAdSenseのタグを貼り付ける） */}
         <div
@@ -1302,11 +1969,16 @@ export default function OkuraTatakiPage() {
           <span className="text-[9px]">（ここに無料広告バナーコードを配置できます）</span>
         </div>
 
-        {/* パロディミニゲーム・シリーズ枠 */}
-        <div className="bg-white/70 rounded-xl px-3 py-2 flex items-center justify-between text-[11px] border border-amber-200">
-          <span className="font-bold text-green-800">🎮 SUN ミニゲームシリーズ</span>
-          <span className="text-gray-500 font-medium">第2弾 鋭意制作中！</span>
-        </div>
+        {/* SUN ミニゲーム広場ポータルへの誘導リンク */}
+        <a
+          href="https://minigames.vercel.app/"
+          className="bg-white hover:bg-green-50 active:scale-99 transition-all rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs border-2 border-green-600 shadow-xs"
+        >
+          <span className="font-black text-green-800">🎮 SUN ミニゲーム広場</span>
+          <span className="bg-green-600 text-white font-bold text-[11px] px-2.5 py-1 rounded-full">
+            他のゲームも遊ぶ ▶
+          </span>
+        </a>
 
         {/* 遊び方ガイド ＆ プライバシーポリシー リンク（広告審査必須） */}
         <div className="flex items-center justify-center gap-4 text-[11px] font-bold text-gray-600 pt-1">
