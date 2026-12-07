@@ -2096,16 +2096,21 @@ export default function OkuraTatakiPage() {
           <span className="text-[9px]">（ここに無料広告バナーコードを配置できます）</span>
         </div>
 
-        {/* SUN ミニゲーム広場ポータルへの誘導リンク */}
-        <a
-          href="https://minigames.vercel.app/"
-          className="bg-white hover:bg-green-50 active:scale-99 transition-all rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs border-2 border-green-600 shadow-xs"
-        >
-          <span className="font-black text-green-800">🎮 SUN ミニゲーム広場</span>
-          <span className="bg-green-600 text-white font-bold text-[11px] px-2.5 py-1 rounded-full">
-            他のゲームも遊ぶ ▶
-          </span>
-        </a>
+        {/* 🏠 入口・下部共通：SUN ミニゲーム広場への確実な遷移リンク */}
+<a
+  href="https://sun-minigames.vercel.app/"
+  onClick={(e) => {
+    e.preventDefault();
+    window.location.href = "https://sun-minigames.vercel.app/";
+  }}
+  className="bg-white hover:bg-green-50 active:scale-99 transition-all rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs border-2 border-green-600 shadow-xs"
+>
+  <span className="font-black text-green-800">🎮 SUN ミニゲーム広場</span>
+  <span className="bg-green-600 text-white font-bold text-[11px] px-2.5 py-1 rounded-full">
+    他のゲームも遊ぶ ▶
+  </span>
+</a>
+
 
         {/* 遊び方ガイド ＆ プライバシーポリシー リンク（広告審査必須） */}
         <div className="flex items-center justify-center gap-4 text-[11px] font-bold text-gray-600 pt-1">
