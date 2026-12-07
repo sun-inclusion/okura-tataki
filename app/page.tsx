@@ -54,6 +54,9 @@ type ChapterConfig = {
   skyGradient: string;
   groundClass: string;
   blessingIcon: string;
+  harvestPhoto: string;
+  harvestTitle: string;
+  harvestCaption: string;
   stages: StageConfig[];
 };
 
@@ -74,6 +77,9 @@ const CHAPTERS: ChapterConfig[] = [
     skyGradient: 'from-sky-300 via-sky-100 to-lime-100',
     groundClass: 'bg-amber-800 border-amber-950',
     blessingIcon: '☀️',
+    harvestPhoto: '/images/chap1-okura.jpg',
+    harvestTitle: '📸 収穫記念：里山の極上オクラ！',
+    harvestCaption: 'お日様をたっぷり浴びて、空に向かってピンッと実った本物のオクラやで！',
     stages: [
       {
         stage: 1,
@@ -188,6 +194,9 @@ const CHAPTERS: ChapterConfig[] = [
     skyGradient: 'from-sky-300 via-rose-50 to-red-100',
     groundClass: 'bg-amber-900 border-amber-950',
     blessingIcon: '💧',
+    harvestPhoto: '/images/chap2-tomato.jpg',
+    harvestTitle: '📸 収穫記念：朝露きらめく完熟トマト！',
+    harvestCaption: '太陽の恵みをギュッと閉じ込めた、真っ赤でジューシーな完熟トマトや！',
     stages: [
       {
         stage: 1,
@@ -302,6 +311,9 @@ const CHAPTERS: ChapterConfig[] = [
     skyGradient: 'from-orange-300 via-amber-100 to-red-100',
     groundClass: 'bg-red-900 border-red-950',
     blessingIcon: '🔥',
+    harvestPhoto: '/images/chap3-chili.jpg',
+    harvestTitle: '📸 収穫記念：情熱の赤唐辛子！',
+    harvestCaption: '灼熱の太陽の下で真っ赤に燃え上がる、刺激たっぷりの唐辛子や！',
     stages: [
       {
         stage: 1,
@@ -416,6 +428,9 @@ const CHAPTERS: ChapterConfig[] = [
     skyGradient: 'from-cyan-300 via-sky-100 to-emerald-100',
     groundClass: 'bg-amber-300 border-amber-500',
     blessingIcon: '🌈',
+    harvestPhoto: '/images/chap4-watermelon.jpg',
+    harvestTitle: '📸 収穫記念：南国の特大スイカ！',
+    harvestCaption: '縞模様もくっきり！キンキンに冷やして食べたい極上の大玉スイカや！',
     stages: [
       {
         stage: 1,
@@ -530,6 +545,9 @@ const CHAPTERS: ChapterConfig[] = [
     skyGradient: 'from-indigo-300 via-purple-100 to-amber-100',
     groundClass: 'bg-amber-400 border-yellow-600',
     blessingIcon: '✨',
+    harvestPhoto: '/images/chap5-king.jpg',
+    harvestTitle: '📸 大団円記念：大地の恵みフルコース！',
+    harvestCaption: '君の活躍で世界中の畑が蘇った！大地の恵みに感謝やで！！',
     stages: [
       {
         stage: 1,
@@ -898,7 +916,7 @@ function BurstEffect({
   );
 }
 
-// 🌟 新搭載：ステージ＆章クリア時の「画面全面・畑の成長アニメーション」オーバーレイ
+// ステージ＆章クリア時の「画面全面・畑の成長アニメーション」オーバーレイ
 function FullscreenFarmGrowthOverlay({
   chapter,
   stage,
@@ -948,12 +966,10 @@ function FullscreenFarmGrowthOverlay({
 
         {/* 中央パノラマ：大地から作物がニョキニョキ育つステージ */}
         <div className="relative z-10 mt-4 pt-8 pb-0 px-3">
-          {/* 空の太陽・虹シンボル */}
           <div className="flex justify-center mb-3">
             <span className="text-5xl animate-pulse drop-shadow-md">{chapter.blessingIcon}</span>
           </div>
 
-          {/* 地面からニョキニョキ生える5本の作物 */}
           <div className="flex items-end justify-around px-2 pb-1">
             {stage.growthCrops.map((crop, idx) => (
               <div
@@ -966,7 +982,6 @@ function FullscreenFarmGrowthOverlay({
             ))}
           </div>
 
-          {/* 大地の地層 */}
           <div className={`w-full h-7 border-t-4 ${chapter.groundClass} shadow-inner`} />
         </div>
 
@@ -988,7 +1003,74 @@ function FullscreenFarmGrowthOverlay({
             onClick={onNext}
             className="w-full py-3.5 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 active:scale-98 text-white font-black text-lg rounded-2xl shadow-lg transition-all"
           >
-            {isChapterClear ? '次の章へ進む！ ➔' : '次のステージへ進む！ ➔'}
+            {isChapterClear ? '収穫の成果を見る！ ➔' : '次のステージへ進む！ ➔'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// 🌟 新搭載：章クリア後の「次へ」を押した瞬間に実写野菜がドン！と出るサプライズ画面
+function HarvestPhotoSurpriseOverlay({
+  chapter,
+  isLastChapter,
+  onContinue,
+}: {
+  chapter: ChapterConfig;
+  isLastChapter: boolean;
+  onContinue: () => void;
+}) {
+  const [imgError, setImgError] = useState(false);
+
+  return (
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-fade-in">
+      <div className="animate-photo-slam relative w-full max-w-md rounded-3xl overflow-hidden bg-white border-4 border-amber-400 shadow-2xl">
+        {/* 上部ヘッダー */}
+        <div className="bg-gradient-to-r from-green-700 to-emerald-600 text-white px-4 py-3 text-center">
+          <span className="inline-block bg-yellow-300 text-green-950 text-[10px] font-black px-2.5 py-0.5 rounded-full mb-1">
+            {chapter.name} クリア特典ブロマイド
+          </span>
+          <h2 className="text-lg font-black tracking-wide">{chapter.harvestTitle}</h2>
+        </div>
+
+        {/* 実写野菜がドン！と映るメインフレーム */}
+        <div className="p-3 bg-amber-50">
+          <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-4 border-white shadow-xl bg-green-950 flex items-center justify-center">
+            {!imgError ? (
+              <img
+                src={chapter.harvestPhoto}
+                alt={chapter.harvestTitle}
+                onError={() => setImgError(true)}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="text-center text-white p-4">
+                <span className="text-5xl block mb-2">🌱</span>
+                <p className="text-xs font-bold opacity-80">
+                  （{chapter.harvestPhoto} を配置するとここに実写が表示されます）
+                </p>
+              </div>
+            )}
+
+            <span className="absolute top-2.5 left-2.5 bg-red-600 text-white text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-md rotate-[-4deg]">
+              大収穫！！
+            </span>
+          </div>
+
+          <p className="mt-3 px-2 text-center text-xs font-bold text-gray-800 leading-relaxed">
+            {chapter.harvestCaption}
+          </p>
+        </div>
+
+        {/* 次へ進むボタン */}
+        <div className="p-4 pt-1 bg-amber-50">
+          <button
+            type="button"
+            onClick={onContinue}
+            className="w-full py-3.5 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 active:scale-98 text-white font-black text-lg rounded-2xl shadow-lg transition-all"
+          >
+            {isLastChapter ? 'エンディングへ進む！ ➔' : `第${chapter.id + 1}章へ進む！ ➔`}
           </button>
         </div>
       </div>
@@ -1109,7 +1191,7 @@ const createInitialHoles = (): HoleState[] =>
 const OBSTACLES: ObstacleKey[] = ['caterpillar', 'ladybug', 'cactus', 'crab', 'fairy'];
 const VEGGIES: VeggieKey[] = ['okura', 'tomato', 'chili', 'watermelon', 'king'];
 
-// 🔐 隠し管理者用合言葉（推測されにくい文字列）
+// 🔐 隠し管理者用合言葉
 const ADMIN_SECRET_KEY = 'sun777okura';
 
 export default function OkuraTatakiPage() {
@@ -1125,7 +1207,14 @@ export default function OkuraTatakiPage() {
   const [timeLeft, setTimeLeft] = useState<number>(CHAPTERS[0].stages[0].timeLimit);
 
   const [gameState, setGameState] = useState<
-    'title' | 'chapter_intro' | 'playing' | 'stage_clear' | 'chapter_clear' | 'all_clear' | 'game_over'
+    | 'title'
+    | 'chapter_intro'
+    | 'playing'
+    | 'stage_clear'
+    | 'chapter_clear'
+    | 'harvest_photo'
+    | 'all_clear'
+    | 'game_over'
   >('title');
 
   const [isShaking, setIsShaking] = useState<boolean>(false);
@@ -1151,7 +1240,6 @@ export default function OkuraTatakiPage() {
   const currentChapter = CHAPTERS[chapterIdx];
   const currentStage = currentChapter.stages[stageIdx];
 
-  // クライアント側でURLクエリを安全にチェック
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -1162,13 +1250,29 @@ export default function OkuraTatakiPage() {
   }, []);
 
   // 効果音再生
-  const playSound = (type: 'hit' | 'king' | 'bad' | 'clear', currentCombo = 0) => {
+  const playSound = (type: 'hit' | 'king' | 'bad' | 'clear' | 'don', currentCombo = 0) => {
     try {
       const AudioCtx =
         window.AudioContext ||
         (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       const ctx = new AudioCtx();
       const now = ctx.currentTime;
+
+      if (type === 'don') {
+        // 実写野菜がドン！と出た時の重厚インパクト音
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.32);
+        gain.gain.setValueAtTime(0.55, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.34);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.34);
+        return;
+      }
 
       if (type === 'bad') {
         const osc = ctx.createOscillator();
@@ -1254,10 +1358,9 @@ export default function OkuraTatakiPage() {
 
     if (stageIdx + 1 < currentChapter.stages.length) {
       setGameState('stage_clear');
-    } else if (chapterIdx + 1 < CHAPTERS.length) {
-      setGameState('chapter_clear');
     } else {
-      setGameState('all_clear');
+      // 最終章（第5章）も一旦章クリアの成長アニメーションを見せてから実写ドン！→大団円へ繋ぐ
+      setGameState('chapter_clear');
     }
   };
 
@@ -1469,7 +1572,6 @@ export default function OkuraTatakiPage() {
         setCombo(nextCombo);
         setMaxCombo((m) => Math.max(m, nextCombo));
 
-        // 10コンボ達成の瞬間にFEVERカットインを発動
         if (nextCombo === 10) {
           setShowFeverCutin(true);
           setTimeout(() => setShowFeverCutin(false), 1300);
@@ -1592,6 +1694,12 @@ export default function OkuraTatakiPage() {
           80% { transform: scaleY(0.94) translateY(0); opacity: 1; }
           100% { transform: scaleY(1) translateY(0); opacity: 1; }
         }
+        @keyframes photo-slam-in {
+          0% { transform: scale(2.1) rotate(-4deg); opacity: 0; }
+          60% { transform: scale(0.95) rotate(1.5deg); opacity: 1; }
+          80% { transform: scale(1.03) rotate(-0.5deg); opacity: 1; }
+          100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
         @keyframes blessing-rain-fall {
           0% { transform: translateY(-10px) scale(0.8); opacity: 0; }
           20% { opacity: 1; }
@@ -1639,6 +1747,7 @@ export default function OkuraTatakiPage() {
         .animate-pop-slice { animation: pop-slice 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         .animate-fever-cutin { animation: fever-banner-pop 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         .animate-crop-grow { animation: crop-sprout-grow 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .animate-photo-slam { animation: photo-slam-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         .animate-blessing-rain { animation: blessing-rain-fall linear infinite; }
         .animate-fade-in { animation: fade-in-quick 0.25s ease-out forwards; }
         .animate-seed-descend { animation: seed-descend 2.8s ease-in-out infinite; }
@@ -1663,7 +1772,25 @@ export default function OkuraTatakiPage() {
             if (gameState === 'stage_clear') {
               startStage(chapterIdx, stageIdx + 1);
             } else {
+              // 章クリアの「次へ」を押した瞬間に実写野菜がドン！と出現
+              playSound('don');
+              setGameState('harvest_photo');
+            }
+          }}
+        />
+      )}
+
+      {/* 📸 章クリア後サプライズ：実写野菜がドン！と出る画面 */}
+      {gameState === 'harvest_photo' && (
+        <HarvestPhotoSurpriseOverlay
+          chapter={currentChapter}
+          isLastChapter={chapterIdx + 1 >= CHAPTERS.length}
+          onContinue={() => {
+            if (chapterIdx + 1 < CHAPTERS.length) {
               openChapterIntro(chapterIdx + 1, false);
+            } else {
+              playSound('clear');
+              setGameState('all_clear');
             }
           }}
         />
@@ -2024,6 +2151,16 @@ export default function OkuraTatakiPage() {
                     className="px-2 py-1 bg-yellow-600 hover:bg-yellow-500 rounded text-[11px] font-bold"
                   >
                     ♾️無限
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSound('don');
+                      setGameState('harvest_photo');
+                    }}
+                    className="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 rounded text-[11px] font-bold"
+                  >
+                    📸実写ドン
                   </button>
                   <button
                     type="button"
