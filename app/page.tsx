@@ -1249,6 +1249,19 @@ export default function OkuraTatakiPage() {
     }
   }, []);
 
+  // 忍者AdMax 広告スクリプトの動的挿入
+  useEffect(() => {
+    const slot = document.getElementById('ad-banner-slot');
+    if (!slot) return;
+    if (slot.querySelector('script')) return;
+
+    slot.innerHTML = '';
+    const script = document.createElement('script');
+    script.src = 'https://adm.shinobi.jp/s/3cd1205cf0c5a1d17195c614c7fc7925';
+    script.async = true;
+    slot.appendChild(script);
+  }, []);
+
   // 効果音再生
   const playSound = (type: 'hit' | 'king' | 'bad' | 'clear' | 'don', currentCombo = 0) => {
     try {
@@ -1359,7 +1372,7 @@ export default function OkuraTatakiPage() {
     if (stageIdx + 1 < currentChapter.stages.length) {
       setGameState('stage_clear');
     } else {
-      // 最終章（第5章）も一旦章クリアの成長アニメーションを見せてから実写ドン！→大団円へ繋ぐ
+      // 章クリアの成長アニメーションを見せてから実写ドン！→大団円へ繋ぐ
       setGameState('chapter_clear');
     }
   };
@@ -2087,30 +2100,26 @@ export default function OkuraTatakiPage() {
 
       {/* 💰 誤タップ防止余白付き：下部広告バナー枠 ＆ ポータル導線 */}
       <footer className="max-w-md w-full mt-6 pt-3 border-t border-amber-200/80 space-y-2.5 text-center">
-        {/* 広告バナー設置枠（ここに忍者AdMaxやAdSenseのタグを貼り付ける） */}
+        {/* 忍者AdMax 広告バナー設置枠 */}
         <div
           id="ad-banner-slot"
-          className="w-full min-h-[60px] bg-white/80 border border-dashed border-gray-300 rounded-xl flex flex-col items-center justify-center p-2 text-[10px] text-gray-400"
-        >
-          <span>SPONSORED LINK / 広告スペース</span>
-          <span className="text-[9px]">（ここに無料広告バナーコードを配置できます）</span>
-        </div>
+          className="w-full min-h-[50px] bg-white rounded-xl flex items-center justify-center p-1.5 overflow-hidden"
+        />
 
         {/* 🏠 入口・下部共通：SUN ミニゲーム広場への確実な遷移リンク */}
-<a
-  href="https://sun-minigames.vercel.app/"
-  onClick={(e) => {
-    e.preventDefault();
-    window.location.href = "https://sun-minigames.vercel.app/";
-  }}
-  className="bg-white hover:bg-green-50 active:scale-99 transition-all rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs border-2 border-green-600 shadow-xs"
->
-  <span className="font-black text-green-800">🎮 SUN ミニゲーム広場</span>
-  <span className="bg-green-600 text-white font-bold text-[11px] px-2.5 py-1 rounded-full">
-    他のゲームも遊ぶ ▶
-  </span>
-</a>
-
+        <a
+          href="https://sun-minigames.vercel.app/"
+          onClick={(e) => {
+            e.preventDefault();
+            window.location.href = "https://sun-minigames.vercel.app/";
+          }}
+          className="bg-white hover:bg-green-50 active:scale-99 transition-all rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs border-2 border-green-600 shadow-xs"
+        >
+          <span className="font-black text-green-800">🎮 SUN ミニゲーム広場</span>
+          <span className="bg-green-600 text-white font-bold text-[11px] px-2.5 py-1 rounded-full">
+            他のゲームも遊ぶ ▶
+          </span>
+        </a>
 
         {/* 遊び方ガイド ＆ プライバシーポリシー リンク（広告審査必須） */}
         <div className="flex items-center justify-center gap-4 text-[11px] font-bold text-gray-600 pt-1">
