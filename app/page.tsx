@@ -937,7 +937,6 @@ function FullscreenFarmGrowthOverlay({
       <div
         className={`relative w-full max-w-md my-auto rounded-3xl overflow-hidden border-4 border-yellow-400 shadow-2xl bg-gradient-to-b ${chapter.skyGradient}`}
       >
-        {/* 空から降り注ぐ恵みパーティクル */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           {[10, 26, 44, 62, 78, 90].map((leftPct, i) => (
             <span
@@ -954,7 +953,6 @@ function FullscreenFarmGrowthOverlay({
           ))}
         </div>
 
-        {/* 上部バッジ */}
         <div className="relative z-10 pt-5 px-4 text-center">
           <span className="inline-block px-3.5 py-1 rounded-full bg-white/90 text-xs font-black text-orange-600 shadow-sm animate-bounce">
             {isChapterClear ? `🎊 ${chapter.name} 完全制覇！` : `🎉 ${stage.title} クリア！`}
@@ -964,7 +962,6 @@ function FullscreenFarmGrowthOverlay({
           </h2>
         </div>
 
-        {/* 中央パノラマ：大地から作物がニョキニョキ育つステージ */}
         <div className="relative z-10 mt-4 pt-8 pb-0 px-3">
           <div className="flex justify-center mb-3">
             <span className="text-5xl animate-pulse drop-shadow-md">{chapter.blessingIcon}</span>
@@ -985,7 +982,6 @@ function FullscreenFarmGrowthOverlay({
           <div className={`w-full h-7 border-t-4 ${chapter.groundClass} shadow-inner`} />
         </div>
 
-        {/* ストーリー＆スコア解説エリア */}
         <div className="relative z-10 bg-white/95 p-5 text-center space-y-3">
           <p className="text-sm font-black text-green-800 leading-snug">{stage.growthTitle}</p>
           <p className="text-xs font-bold text-gray-600 leading-relaxed">
@@ -1011,7 +1007,7 @@ function FullscreenFarmGrowthOverlay({
   );
 }
 
-// 🌟 新搭載：章クリア後の「次へ」を押した瞬間に実写野菜がドン！と出るサプライズ画面
+// 章クリア後の実写野菜サプライズ画面
 function HarvestPhotoSurpriseOverlay({
   chapter,
   isLastChapter,
@@ -1026,7 +1022,6 @@ function HarvestPhotoSurpriseOverlay({
   return (
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-fade-in">
       <div className="animate-photo-slam relative w-full max-w-md rounded-3xl overflow-hidden bg-white border-4 border-amber-400 shadow-2xl">
-        {/* 上部ヘッダー */}
         <div className="bg-gradient-to-r from-green-700 to-emerald-600 text-white px-4 py-3 text-center">
           <span className="inline-block bg-yellow-300 text-green-950 text-[10px] font-black px-2.5 py-0.5 rounded-full mb-1">
             {chapter.name} クリア特典ブロマイド
@@ -1034,7 +1029,6 @@ function HarvestPhotoSurpriseOverlay({
           <h2 className="text-lg font-black tracking-wide">{chapter.harvestTitle}</h2>
         </div>
 
-        {/* 実写野菜がドン！と映るメインフレーム */}
         <div className="p-3 bg-amber-50">
           <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-4 border-white shadow-xl bg-green-950 flex items-center justify-center">
             {!imgError ? (
@@ -1063,7 +1057,6 @@ function HarvestPhotoSurpriseOverlay({
           </p>
         </div>
 
-        {/* 次へ進むボタン */}
         <div className="p-4 pt-1 bg-amber-50">
           <button
             type="button"
@@ -1191,7 +1184,7 @@ const createInitialHoles = (): HoleState[] =>
 const OBSTACLES: ObstacleKey[] = ['caterpillar', 'ladybug', 'cactus', 'crab', 'fairy'];
 const VEGGIES: VeggieKey[] = ['okura', 'tomato', 'chili', 'watermelon', 'king'];
 
-// 🔐 隠し管理者用合言葉
+// 隠し管理者用合言葉
 const ADMIN_SECRET_KEY = 'sun777okura';
 
 export default function OkuraTatakiPage() {
@@ -1222,7 +1215,6 @@ export default function OkuraTatakiPage() {
   const [warnMessage, setWarnMessage] = useState<string | null>(null);
   const [showFeverCutin, setShowFeverCutin] = useState<boolean>(false);
 
-  // 合言葉URL（?key=sun777okura）の時だけtrueになる管理者フラグ
   const [isAdminMode, setIsAdminMode] = useState<boolean>(false);
   const [showDevMenu, setShowDevMenu] = useState<boolean>(false);
 
@@ -1249,19 +1241,6 @@ export default function OkuraTatakiPage() {
     }
   }, []);
 
-  // 忍者AdMax 広告スクリプトの動的挿入
-  useEffect(() => {
-    const slot = document.getElementById('ad-banner-slot');
-    if (!slot) return;
-    if (slot.querySelector('script')) return;
-
-    slot.innerHTML = '';
-    const script = document.createElement('script');
-    script.src = 'https://adm.shinobi.jp/s/3cd1205cf0c5a1d17195c614c7fc7925';
-    script.async = true;
-    slot.appendChild(script);
-  }, []);
-
   // 効果音再生
   const playSound = (type: 'hit' | 'king' | 'bad' | 'clear' | 'don', currentCombo = 0) => {
     try {
@@ -1272,7 +1251,6 @@ export default function OkuraTatakiPage() {
       const now = ctx.currentTime;
 
       if (type === 'don') {
-        // 実写野菜がドン！と出た時の重厚インパクト音
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
@@ -1372,7 +1350,6 @@ export default function OkuraTatakiPage() {
     if (stageIdx + 1 < currentChapter.stages.length) {
       setGameState('stage_clear');
     } else {
-      // 章クリアの成長アニメーションを見せてから実写ドン！→大団円へ繋ぐ
       setGameState('chapter_clear');
     }
   };
@@ -1773,7 +1750,7 @@ export default function OkuraTatakiPage() {
         .animate-confetti-fall { animation: confetti-fall linear infinite; }
       `}</style>
 
-      {/* 🌟 画面全面：畑の成長アニメーション（ステージクリア・章クリア時） */}
+      {/* 画面全面：畑の成長アニメーション（ステージクリア・章クリア時） */}
       {(gameState === 'stage_clear' || gameState === 'chapter_clear') && (
         <FullscreenFarmGrowthOverlay
           chapter={currentChapter}
@@ -1785,7 +1762,6 @@ export default function OkuraTatakiPage() {
             if (gameState === 'stage_clear') {
               startStage(chapterIdx, stageIdx + 1);
             } else {
-              // 章クリアの「次へ」を押した瞬間に実写野菜がドン！と出現
               playSound('don');
               setGameState('harvest_photo');
             }
@@ -1793,7 +1769,7 @@ export default function OkuraTatakiPage() {
         />
       )}
 
-      {/* 📸 章クリア後サプライズ：実写野菜がドン！と出る画面 */}
+      {/* 章クリア後サプライズ：実写野菜がドン！と出る画面 */}
       {gameState === 'harvest_photo' && (
         <HarvestPhotoSurpriseOverlay
           chapter={currentChapter}
@@ -1811,7 +1787,6 @@ export default function OkuraTatakiPage() {
 
       {/* メインゲームエリア */}
       <div className="w-full flex flex-col items-center my-auto relative">
-        {/* 🔥 FEVER突入カットイン帯 */}
         {showFeverCutin && (
           <div className="pointer-events-none fixed inset-x-0 top-1/3 z-40 flex justify-center px-4">
             <div className="animate-fever-cutin bg-gradient-to-r from-red-600 via-orange-500 to-yellow-500 text-white font-black text-xl px-6 py-3 rounded-2xl border-4 border-yellow-200 shadow-2xl">
@@ -1827,19 +1802,16 @@ export default function OkuraTatakiPage() {
               : currentStage.farmBgClass
           } ${isShaking ? 'animate-board-shake' : ''}`}
         >
-          {/* 上部畑ステータス */}
           <div className="flex items-center justify-between px-3 py-1.5 mb-2 bg-white/90 rounded-2xl text-xs font-bold text-gray-700 shadow-sm">
             <span>{isEndless ? '♾️ 無限・黄金の収穫祭' : `${currentChapter.name}｜${currentStage.farmLabel}`}</span>
             <span className="tracking-widest text-sm">{isEndless ? '👑🌈✨' : currentStage.farmIcons.join('')}</span>
           </div>
 
-          {/* メインカード */}
           <div
             className={`bg-white rounded-2xl p-5 border-4 transition-all ${
               isFever ? 'border-yellow-400 ring-4 ring-yellow-300/70' : 'border-green-600'
             }`}
           >
-            {/* タイトルヘッダー */}
             <div className="flex items-center justify-between mb-2">
               <h1 className="flex items-center gap-2 text-2xl font-extrabold text-green-700">
                 <OkuraSliceIcon className="w-8 h-8 shrink-0 drop-shadow-sm" />
@@ -1856,7 +1828,6 @@ export default function OkuraTatakiPage() {
               )}
             </div>
 
-            {/* タイトル画面 */}
             {gameState === 'title' && (
               <div className="space-y-3.5 py-1 text-center">
                 <PrologueAnimationStage />
@@ -1888,7 +1859,6 @@ export default function OkuraTatakiPage() {
               </div>
             )}
 
-            {/* 章のイントロ画面 */}
             {gameState === 'chapter_intro' && (
               <div className="space-y-4 py-3 text-center">
                 <div className="inline-block px-3 py-1 bg-green-100 text-green-800 text-xs font-black rounded-full">
@@ -1919,7 +1889,6 @@ export default function OkuraTatakiPage() {
               </div>
             )}
 
-            {/* プレイ中 ＆ リザルト共通盤面 */}
             {gameState !== 'title' && gameState !== 'chapter_intro' && (
               <>
                 <div className="mb-3">
@@ -2089,7 +2058,6 @@ export default function OkuraTatakiPage() {
             )}
           </div>
 
-          {/* 下部の畑アイコンライン */}
           <div className="flex justify-around items-center pt-2 text-lg">
             {(isEndless ? ['⭐', '🍅', '🌶️', '🍉', '👑'] : currentStage.farmIcons).map((icon, i) => (
               <span key={i}>{icon}</span>
@@ -2098,12 +2066,12 @@ export default function OkuraTatakiPage() {
         </div>
       </div>
 
-      {/* 💰 誤タップ防止余白付き：下部広告バナー枠 ＆ ポータル導線 */}
+      {/* 下部広告バナー枠 ＆ ポータル導線 */}
       <footer className="max-w-md w-full mt-6 pt-3 border-t border-amber-200/80 space-y-2.5 text-center">
-        {/* 忍者AdMax 広告バナー設置枠 */}
+        {/* 忍者AdMax 広告バナー設置枠（iframe単一描画で安全表示） */}
         <div
           id="ad-banner-slot"
-          className="w-full min-h-[54px] bg-white rounded-xl flex items-center justify-center p-1 overflow-hidden"
+          className="w-full min-h-[54px] bg-white rounded-xl flex items-center justify-center p-1 overflow-hidden border border-amber-200/60"
         >
           <iframe
             title="admax-banner"
@@ -2117,12 +2085,13 @@ export default function OkuraTatakiPage() {
             scrolling="no"
           />
         </div>
-        {/* 🏠 入口・下部共通：SUN ミニゲーム広場への確実な遷移リンク */}
+
+        {/* SUN ミニゲーム広場への遷移リンク */}
         <a
           href="https://sun-minigames.vercel.app/"
           onClick={(e) => {
             e.preventDefault();
-            window.location.href = "https://sun-minigames.vercel.app/";
+            window.location.href = 'https://sun-minigames.vercel.app/';
           }}
           className="bg-white hover:bg-green-50 active:scale-99 transition-all rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs border-2 border-green-600 shadow-xs"
         >
@@ -2132,7 +2101,7 @@ export default function OkuraTatakiPage() {
           </span>
         </a>
 
-        {/* 遊び方ガイド ＆ プライバシーポリシー リンク（広告審査必須） */}
+        {/* 遊び方ガイド ＆ プライバシーポリシー リンク */}
         <div className="flex items-center justify-center gap-4 text-[11px] font-bold text-gray-600 pt-1">
           <Link href="/guide" className="underline hover:text-green-700">
             遊び方・図鑑ガイド
@@ -2145,7 +2114,7 @@ export default function OkuraTatakiPage() {
 
         <p className="text-[10px] text-gray-400">© 2026 株式会社SUN All Rights Reserved.</p>
 
-        {/* 🔐 合言葉URL（?key=sun777okura）の時だけ出現する隠し管理者メニュー */}
+        {/* 隠し管理者メニュー */}
         {isAdminMode && (
           <div className="pt-2">
             <button
