@@ -2103,9 +2103,20 @@ export default function OkuraTatakiPage() {
         {/* 忍者AdMax 広告バナー設置枠 */}
         <div
           id="ad-banner-slot"
-          className="w-full min-h-[50px] bg-white rounded-xl flex items-center justify-center p-1.5 overflow-hidden"
-        />
-
+          className="w-full min-h-[54px] bg-white rounded-xl flex items-center justify-center p-1 overflow-hidden"
+        >
+          <iframe
+            title="admax-banner"
+            srcDoc={`<!DOCTYPE html><html><body style="margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:#ffffff;"><script src="https://adm.shinobi.jp/s/3cd1205cf0c5a1d17195c614c7fc7925"></script></body></html>`}
+            style={{
+              width: '320px',
+              height: '50px',
+              border: 'none',
+              overflow: 'hidden',
+            }}
+            scrolling="no"
+          />
+        </div>
         {/* 🏠 入口・下部共通：SUN ミニゲーム広場への確実な遷移リンク */}
         <a
           href="https://sun-minigames.vercel.app/"
